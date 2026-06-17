@@ -1,0 +1,17 @@
+需要vllm，tunnel-defect-system, lightrag，数据库四个东西
+tunnel-defect-system包含前端(frontend)和后端(backend)，流程是这样的：
+
+frontend得到图片和参数，发给backend，backend自带qwen_vl微调版（这里其实可以都用vllm，但vllm需要合并基座和微调后的才能跑微调版，我电脑内存不够，合并不了，就用transformer了），得到结果后发给light-rag (使用vllm模型),light-rag返回内容给backend再返回frontend
+
+理论上可以把所有模型服务都用vllm管理，只需要把后端请求qwen_vl微调版的部分从向transfomers请求改成vllm
+
+数据库，用来存历史记录，用户信息之类的
+lightrag的数据也能用数据库，不过目前是json形式存储
+
+前端默认端口：8080，在frontend文件夹下用 npm run serve 启动
+后端默认端口：5000，运行backend/main.py启动
+lightrag默认端口: 9621, lightrag-server启动
+vllm-qwen2.5_1.5b_instruct端口: 8000 运行start_model.sh启动
+vllm-bge-m3端口： 8001 运行start_model.sh启动
+
+模型文件太大，压缩时没有包含
